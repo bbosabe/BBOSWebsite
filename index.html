@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Box Outlet Store – Up to 70% Off Brand Name Items</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Tokens ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:       #003da6;
+      --blue-dark:  #002d7a;
+      --blue-light: #1a57c4;
+      --yellow:     #ffda00;
+      --yellow-dark:#e6c400;
+      --white:      #ffffff;
+      --gray-50:    #f8f9fb;
+      --gray-100:   #eef0f5;
+      --gray-200:   #dde1ea;
+      --gray-400:   #9099ae;
+      --gray-600:   #5a6278;
+      --gray-800:   #1e2333;
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+      --radius-xl:  32px;
+      --shadow-sm:  0 2px 8px rgba(0,61,166,.08);
+      --shadow-md:  0 8px 32px rgba(0,61,166,.14);
+      --shadow-lg:  0 24px 64px rgba(0,61,166,.18);
+      --font: 'Inter', sans-serif;
+      --transition: .25s cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--gray-800);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Top Bar ─────────────────────────────────────── */
+    .top-bar {
+      background: var(--blue-dark);
+      color: rgba(255,255,255,.75);
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .03em;
+      padding: 7px 0;
+    }
+    .top-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: rgba(255,255,255,.75); transition: color var(--transition); }
+    .top-bar a:hover { color: var(--yellow); }
+    .top-bar-links { display: flex; gap: 20px; }
+
+    /* ── Nav ─────────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--blue);
+      box-shadow: 0 4px 24px rgba(0,0,0,.18);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      background: var(--yellow);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--blue);
+      letter-spacing: -.04em;
+      position: relative;
+      overflow: hidden;
+    }
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      background: var(--blue);
+      border-radius: 50%;
+      opacity: .2;
+    }
+    .logo-text { line-height: 1.1; }
+    .logo-text strong {
+      display: block;
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .logo-text span {
+      color: var(--yellow);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      margin-left: auto;
+    }
+    .nav-links a {
+      display: block;
+      padding: 8px 14px;
+      color: rgba(255,255,255,.85);
+      font-size: .88rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.12); color: var(--white); }
+    .nav-links .active a { background: var(--yellow); color: var(--blue); font-weight: 700; }
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--blue) !important;
+      font-weight: 700 !important;
+      border-radius: var(--radius-sm);
+      padding: 8px 18px !important;
+    }
+    .nav-cta:hover { background: var(--yellow-dark) !important; color: var(--blue) !important; }
+    .nav-icon-btn {
+      width: 42px; height: 42px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm);
+      color: rgba(255,255,255,.85);
+      cursor: pointer;
+      transition: all var(--transition);
+      flex-shrink: 0;
+      background: none; border: none;
+    }
+    .nav-icon-btn:hover { background: rgba(255,255,255,.12); color: var(--white); }
+
+    /* ── Hero ─────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 620px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    /* Geometric background shapes */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 110% 50%, rgba(255,218,0,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at -10% 80%, rgba(255,255,255,.05) 0%, transparent 55%);
+    }
+    .hero-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+    }
+    .shape-1 {
+      width: 520px; height: 520px;
+      background: var(--blue-light);
+      opacity: .35;
+      top: -120px; right: -80px;
+      border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+    }
+    .shape-2 {
+      width: 320px; height: 320px;
+      background: var(--yellow);
+      opacity: .18;
+      bottom: -60px; right: 120px;
+      border-radius: 60% 40% 45% 55% / 45% 55% 45% 55%;
+    }
+    .shape-3 {
+      width: 200px; height: 200px;
+      background: var(--yellow);
+      opacity: .12;
+      top: 40px; left: 40%;
+    }
+    /* Right-side illustration */
+    .hero-visual {
+      position: absolute;
+      right: 0;
+      top: 0; bottom: 0;
+      width: 52%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-scene {
+      position: relative;
+      width: 580px;
+      height: 580px;
+    }
+    /* Big bold percentage badge */
+    .badge-70 {
+      position: absolute;
+      top: 60px; right: 60px;
+      width: 180px; height: 180px;
+      background: var(--yellow);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 60px rgba(255,218,0,.4);
+      animation: float 4s ease-in-out infinite;
+    }
+    .badge-70 .pct { font-size: 3.6rem; font-weight: 900; color: var(--blue); line-height: 1; letter-spacing: -.04em; }
+    .badge-70 .pct-label { font-size: .75rem; font-weight: 800; color: var(--blue); letter-spacing: .1em; text-transform: uppercase; margin-top: 2px; }
+    .badge-70 .pct-sub { font-size: .6rem; font-weight: 600; color: var(--blue-dark); letter-spacing: .05em; opacity: .75; }
+
+    /* Product card mockups */
+    .product-cards {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .p-card {
+      position: absolute;
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.15);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    .p-card-icon {
+      width: 48px; height: 48px;
+      background: var(--yellow);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .p-card-icon svg { color: var(--blue); }
+    .p-card-info { color: var(--white); }
+    .p-card-name { font-size: .82rem; font-weight: 600; opacity: .9; }
+    .p-card-price { font-size: .72rem; opacity: .6; margin-top: 2px; }
+    .p-card-save {
+      font-size: .7rem;
+      font-weight: 700;
+      background: var(--yellow);
+      color: var(--blue);
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-top: 4px;
+      display: inline-block;
+    }
+    .p-card-1 { top: -140px; left: -220px; width: 200px; animation-delay: 0s; }
+    .p-card-2 { top: 20px;  left: -200px; width: 195px; animation-delay: -2s; }
+    .p-card-3 { top: -80px; left: 60px;   width: 205px; animation-delay: -4s; }
+    .p-card-4 { top: 100px; left: 40px;   width: 190px; animation-delay: -1s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    /* Grid lines overlay */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      width: 100%;
+    }
+    .hero-content { max-width: 560px; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,218,0,.15);
+      border: 1px solid rgba(255,218,0,.3);
+      color: var(--yellow);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow span { width: 6px; height: 6px; background: var(--yellow); border-radius: 50%; }
+    .hero-title {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--yellow);
+    }
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.75);
+      line-height: 1.6;
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: var(--radius-sm);
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+      letter-spacing: -.01em;
+    }
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--blue);
+      box-shadow: 0 8px 24px rgba(255,218,0,.35);
+    }
+    .btn-primary:hover {
+      background: var(--yellow-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255,218,0,.45);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.3);
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,.6);
+      background: rgba(255,255,255,.08);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+    .hero-stat { }
+    .hero-stat strong {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--yellow);
+      letter-spacing: -.03em;
+      line-height: 1;
+    }
+    .hero-stat span {
+      font-size: .8rem;
+      color: rgba(255,255,255,.6);
+      font-weight: 500;
+      letter-spacing: .02em;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ── Ticker ──────────────────────────────────────── */
+    .ticker {
+      background: var(--yellow);
+      padding: 13px 0;
+      overflow: hidden;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 30s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 32px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .ticker-dot { width: 5px; height: 5px; background: var(--blue); border-radius: 50%; opacity: .4; }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── Section Utility ─────────────────────────────── */
+    .section { padding: 96px 0; }
+    .section-alt { background: var(--gray-50); }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .section-label::before {
+      content: '';
+      width: 20px; height: 3px;
+      background: var(--yellow);
+      border-radius: 2px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900;
+      color: var(--gray-800);
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--gray-600);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+    .section-header { margin-bottom: 56px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-label { justify-content: center; }
+    .section-header.centered .section-sub { margin: 0 auto; }
+
+    /* ── Value Props ─────────────────────────────────── */
+    .props-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .prop-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .prop-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .prop-card:hover { border-color: var(--gray-200); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .prop-card:hover::before { transform: scaleX(1); }
+    .prop-icon {
+      width: 60px; height: 60px;
+      background: rgba(0,61,166,.08);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      color: var(--blue);
+    }
+    .prop-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gray-800);
+      margin-bottom: 10px;
+      letter-spacing: -.02em;
+    }
+    .prop-desc {
+      font-size: .9rem;
+      color: var(--gray-600);
+      line-height: 1.65;
+    }
+
+    /* ── Categories ──────────────────────────────────── */
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .cat-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius-md);
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .cat-card:hover {
+      border-color: var(--blue);
+      background: rgba(0,61,166,.03);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+    .cat-icon {
+      width: 56px; height: 56px;
+      background: var(--gray-50);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      transition: all var(--transition);
+    }
+    .cat-card:hover .cat-icon { background: var(--blue); color: var(--yellow); }
+    .cat-name {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      letter-spacing: -.01em;
+    }
+
+    /* ── Why Us / Banner ─────────────────────────────── */
+    .banner {
+      background: var(--blue);
+      border-radius: var(--radius-xl);
+      padding: 72px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 300px; height: 300px;
+      background: rgba(255,218,0,.12);
+      border-radius: 50%;
+    }
+    .banner::after {
+      content: '';
+      position: absolute;
+      right: 80px; bottom: -80px;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,.05);
+      border-radius: 50%;
+    }
+    .banner-content { position: relative; z-index: 1; }
+    .banner-eyebrow {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+    .banner-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+      max-width: 480px;
+    }
+    .banner-cta { position: relative; z-index: 1; flex-shrink: 0; }
+
+    /* ── Locations ───────────────────────────────────── */
+    .loc-regions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .loc-region {
+      background: var(--white);
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .loc-region-head {
+      background: var(--blue);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .loc-region-head svg { color: var(--yellow); flex-shrink: 0; }
+    .loc-region-head h3 {
+      font-size: .82rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .loc-list {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .loc-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      color: var(--gray-600);
+      font-weight: 500;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .loc-item:hover { background: var(--gray-50); color: var(--blue); }
+    .loc-item::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--yellow);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .loc-count {
+      margin-left: auto;
+      font-size: .7rem;
+      font-weight: 700;
+      background: rgba(0,61,166,.08);
+      color: var(--blue);
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+
+    /* ── Newsletter ──────────────────────────────────── */
+    .newsletter { background: var(--gray-50); }
+    .newsletter-box {
+      background: var(--white);
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius-xl);
+      padding: 64px;
+      display: flex;
+      align-items: center;
+      gap: 64px;
+      box-shadow: var(--shadow-sm);
+    }
+    .newsletter-content { flex: 1; }
+    .newsletter-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--gray-800);
+      letter-spacing: -.03em;
+      margin-bottom: 8px;
+    }
+    .newsletter-sub { font-size: .9rem; color: var(--gray-600); }
+    .newsletter-form {
+      flex: 1;
+      display: flex;
+      gap: 12px;
+    }
+    .newsletter-input {
+      flex: 1;
+      padding: 15px 20px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: .9rem;
+      font-family: var(--font);
+      color: var(--gray-800);
+      background: var(--white);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-input::placeholder { color: var(--gray-400); }
+
+    /* ── Footer ──────────────────────────────────────── */
+    .footer {
+      background: var(--gray-800);
+      padding: 80px 0 0;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-brand {}
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .footer-logo .logo-mark { background: var(--yellow); }
+    .footer-logo .logo-text strong { color: var(--white); }
+    .footer-logo .logo-text span { color: var(--yellow); }
+    .footer-desc {
+      font-size: .88rem;
+      color: rgba(255,255,255,.45);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 280px;
+    }
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 10px;
+    }
+    .footer-contact-item svg { color: var(--yellow); flex-shrink: 0; }
+    .footer-col-title {
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: .88rem;
+      color: rgba(255,255,255,.55);
+      transition: color var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-links a::before {
+      content: '';
+      width: 4px; height: 4px;
+      background: var(--yellow);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-links a:hover::before { opacity: 1; }
+    .footer-bottom {
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-copy {
+      font-size: .78rem;
+      color: rgba(255,255,255,.3);
+    }
+    .footer-badges {
+      display: flex;
+      gap: 10px;
+    }
+    .footer-badge {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-sm);
+      padding: 6px 14px;
+      font-size: .72rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.4);
+      letter-spacing: .04em;
+    }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-visual { display: none; }
+      .hero-content { max-width: 100%; }
+      .cats-grid { grid-template-columns: repeat(3, 1fr); }
+      .loc-regions { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .props-grid { grid-template-columns: 1fr; }
+      .cats-grid { grid-template-columns: repeat(2, 1fr); }
+      .banner { flex-direction: column; padding: 48px 32px; text-align: center; }
+      .newsletter-box { flex-direction: column; padding: 40px 32px; }
+      .newsletter-form { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .loc-regions { grid-template-columns: 1fr; }
+      .top-bar-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Top Bar ───────────────────────────────────────── -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span>20 locations across BC &amp; Alberta &nbsp;·&nbsp; Call us: <a href="tel:18779402267">1-877-940-2267</a></span>
+    <div class="top-bar-links">
+      <a href="#">BBOS Rewards</a>
+      <a href="#">Flyers</a>
+      <a href="#">Careers</a>
+      <a href="#">Sign In</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Nav ──────────────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">BB</div>
+      <div class="logo-text">
+        <strong>Big Box Outlet</strong>
+        <span>Store</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li class="active"><a href="#">Shop In-Store</a></li>
+      <li><a href="#">Flyers</a></li>
+      <li><a href="#">Locations</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a class="nav-cta" href="#">Earn Rewards</a></li>
+    </ul>
+    <button class="nav-icon-btn" aria-label="Search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="nav-icon-btn" aria-label="Find a store">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Hero ─────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <!-- Right visual -->
+  <div class="hero-visual">
+    <div class="hero-scene">
+      <!-- Big percentage badge -->
+      <div class="badge-70">
+        <span class="pct">70<span style="font-size:2rem">%</span></span>
+        <span class="pct-label">Up to</span>
+        <span class="pct-sub">Off retail price</span>
+      </div>
+
+      <!-- Floating product card mockups -->
+      <div class="product-cards">
+        <!-- Appliances -->
+        <div class="p-card p-card-1">
+          <div class="p-card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="p-card-info">
+            <div class="p-card-name">Electronics</div>
+            <div class="p-card-price">Open-box &amp; certified</div>
+            <div class="p-card-save">Save up to 60%</div>
+          </div>
+        </div>
+        <!-- Furniture -->
+        <div class="p-card p-card-2">
+          <div class="p-card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0z"/><line x1="6" y1="19" x2="6" y2="22"/><line x1="18" y1="19" x2="18" y2="22"/></svg>
+          </div>
+          <div class="p-card-info">
+            <div class="p-card-name">Furniture</div>
+            <div class="p-card-price">Brand name quality</div>
+            <div class="p-card-save">Save up to 70%</div>
+          </div>
+        </div>
+        <!-- Appliances -->
+        <div class="p-card p-card-3">
+          <div class="p-card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div class="p-card-info">
+            <div class="p-card-name">Appliances</div>
+            <div class="p-card-price">Tested &amp; certified</div>
+            <div class="p-card-save">Save up to 65%</div>
+          </div>
+        </div>
+        <!-- Outdoor -->
+        <div class="p-card p-card-4">
+          <div class="p-card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="p-card-info">
+            <div class="p-card-name">Home &amp; Outdoor</div>
+            <div class="p-card-price">New &amp; open-box</div>
+            <div class="p-card-save">Save up to 70%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span></span>20 Stores Across BC &amp; Alberta</div>
+      <h1 class="hero-title">
+        Brand Names.<br/>
+        <em>Outlet Prices.</em>
+      </h1>
+      <p class="hero-subtitle">
+        We personally inspect, test, and re-certify open-box and recertified items so you get quality products at up to 70% off retail — in store only.
+      </p>
+      <div class="hero-actions">
+        <a href="#locations" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Find a Store
+        </a>
+        <a href="#categories" class="btn btn-outline">
+          Browse Categories
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>20</strong>
+          <span>Store locations</span>
+        </div>
+        <div class="hero-stat">
+          <strong>70%</strong>
+          <span>Off retail price</span>
+        </div>
+        <div class="hero-stat">
+          <strong>100%</strong>
+          <span>Inspected &amp; tested</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Ticker ─────────────────────────────────────────── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <!-- Two copies for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span>Appliances</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Electronics</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Furniture</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Outdoor Gear</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Kitchenware</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Vacuums</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Fashion</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Hardware</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Groceries</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Home Décor</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Appliances</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Electronics</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Furniture</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Outdoor Gear</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Kitchenware</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Vacuums</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Fashion</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Hardware</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Groceries</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Home Décor</span>
+  </div>
+</div>
+
+<!-- ── Value Props ────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Why Big Box Outlet</div>
+      <h2 class="section-title">Quality You Can Trust. Prices You'll Love.</h2>
+      <p class="section-sub">Every item in our stores has been personally inspected and tested by our team before it reaches the sales floor.</p>
+    </div>
+    <div class="props-grid">
+      <div class="prop-card">
+        <div class="prop-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3 class="prop-title">Inspect &amp; Re-Certified</h3>
+        <p class="prop-desc">Every open-box and recertified item is personally tested by our team. If it doesn't pass our quality check, it doesn't go on the floor.</p>
+      </div>
+      <div class="prop-card">
+        <div class="prop-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h3 class="prop-title">Brand Name Products</h3>
+        <p class="prop-desc">Shop the brands you already know and love — electronics, appliances, furniture, and more — all at a fraction of the original retail cost.</p>
+      </div>
+      <div class="prop-card">
+        <div class="prop-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3 class="prop-title">Up to 70% Off</h3>
+        <p class="prop-desc">Real savings on real products. Our price guarantee means if you find it cheaper elsewhere within 30 days, we'll match it — no hassle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Categories ─────────────────────────────────────── -->
+<section class="section section-alt" id="categories">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">What We Carry</div>
+      <h2 class="section-title">Shop Every Department</h2>
+      <p class="section-sub">Thousands of in-store items updated regularly. Come in and explore.</p>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card">
+        <div class="cat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <span class="cat-name">Electronics</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="1" width="14" height="22" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <span class="cat-name">Appliances</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0z"/><line x1="6" y1="19" x2="6" y2="22"/><line x1="18" y1="19" x2="18" y2="22"/></svg>
+        </div>
+        <span class="cat-name">Furniture</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M6 20v-8l6-8 6 8v8"/><path d="M10 20v-5h4v5"/></svg>
+        </div>
+        <span class="cat-name">Home Décor</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <span class="cat-name">Kitchenware</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <span class="cat-name">Outdoor Gear</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <span class="cat-name">Groceries</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+        </div>
+        <span class="cat-name">Fashion</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <span class="cat-name">Hardware</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+        </div>
+        <span class="cat-name">Vacuums</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Banner ─────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="banner">
+      <div class="banner-content">
+        <div class="banner-eyebrow">BBOS Rewards Program</div>
+        <h2 class="banner-title">Earn Points on Every In-Store Purchase</h2>
+      </div>
+      <div class="banner-cta">
+        <a href="#" class="btn btn-primary" style="font-size:1rem;padding:18px 36px;">
+          Join Rewards — Free
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Locations ──────────────────────────────────────── -->
+<section class="section section-alt" id="locations">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title">20 Locations Across BC &amp; Alberta</h2>
+      <p class="section-sub">From the Lower Mainland to Alberta — we're always close by. Visit a store and see thousands of items in person.</p>
+    </div>
+    <div class="loc-regions">
+      <!-- Lower Mainland -->
+      <div class="loc-region">
+        <div class="loc-region-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <h3>Lower Mainland</h3>
+        </div>
+        <div class="loc-list">
+          <div class="loc-item">Burquitlam</div>
+          <div class="loc-item">Maple Ridge</div>
+          <div class="loc-item">Murrayville</div>
+          <div class="loc-item">New Westminster</div>
+          <div class="loc-item">Walnut Grove</div>
+          <div class="loc-item">White Rock</div>
+        </div>
+      </div>
+      <!-- Fraser Valley -->
+      <div class="loc-region">
+        <div class="loc-region-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <h3>Fraser Valley</h3>
+        </div>
+        <div class="loc-list">
+          <div class="loc-item">Abbotsford</div>
+          <div class="loc-item">Chilliwack</div>
+          <div class="loc-item">Mission</div>
+        </div>
+      </div>
+      <!-- BC Interior -->
+      <div class="loc-region">
+        <div class="loc-region-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <h3>BC Interior</h3>
+        </div>
+        <div class="loc-list">
+          <div class="loc-item">Kamloops</div>
+          <div class="loc-item">Kelowna</div>
+          <div class="loc-item">Penticton</div>
+          <div class="loc-item">Vernon</div>
+          <div class="loc-item">West Kelowna</div>
+        </div>
+      </div>
+      <!-- Alberta -->
+      <div class="loc-region">
+        <div class="loc-region-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <h3>Alberta</h3>
+        </div>
+        <div class="loc-list">
+          <div class="loc-item">Edmonton Central</div>
+          <div class="loc-item">Edmonton South</div>
+          <div class="loc-item">Lethbridge</div>
+          <div class="loc-item">Red Deer</div>
+          <div class="loc-item">Sherwood Park</div>
+          <div class="loc-item">St. Albert</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Newsletter ─────────────────────────────────────── -->
+<section class="section newsletter">
+  <div class="container">
+    <div class="newsletter-box">
+      <div class="newsletter-content">
+        <h2 class="newsletter-title">Get Weekly Deals &amp; Flyers</h2>
+        <p class="newsletter-sub">Be first to know about new arrivals and exclusive in-store savings.</p>
+      </div>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input class="newsletter-input" type="email" placeholder="Your email address" />
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-mark">BB</div>
+          <div class="logo-text">
+            <strong>Big Box Outlet</strong>
+            <span>Store</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          We inspect, test, and re-certify open-box and recertified brand-name merchandise so you can shop with confidence at up to 70% off retail.
+        </p>
+        <div class="footer-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.14h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+          1-877-940-2267
+        </div>
+        <div class="footer-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          info@bbos.ca
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#">Shop In-Store</a></li>
+          <li><a href="#">Weekly Flyers</a></li>
+          <li><a href="#">BBOS Rewards</a></li>
+          <li><a href="#">Flexiti Financing</a></li>
+          <li><a href="#">Price Guarantee</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Locations</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">News</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Policies</div>
+        <ul class="footer-links">
+          <li><a href="#">Return &amp; Warranty</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Big Box Outlet Store. All rights reserved. BC &amp; Alberta, Canada.</p>
+      <div class="footer-badges">
+        <span class="footer-badge">Proudly Canadian</span>
+        <span class="footer-badge">20 Locations</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
