@@ -655,23 +655,32 @@
       letter-spacing: .04em;
       text-transform: uppercase;
     }
+    .loc-region-head .loc-count {
+      margin-left: auto;
+      font-size: .7rem;
+      font-weight: 700;
+      background: rgba(255,218,0,.25);
+      color: var(--yellow);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
     .loc-list {
       padding: 16px 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
     }
     .loc-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
       font-size: .85rem;
       color: var(--gray-600);
       font-weight: 500;
-      padding: 6px 8px;
+      padding: 8px 8px;
       border-radius: var(--radius-sm);
       transition: all var(--transition);
-      cursor: pointer;
+      text-decoration: none;
     }
     .loc-item:hover { background: var(--gray-50); color: var(--blue); }
     .loc-item::before {
@@ -680,16 +689,25 @@
       background: var(--yellow);
       border-radius: 50%;
       flex-shrink: 0;
+      margin-top: 5px;
     }
-    .loc-count {
-      margin-left: auto;
-      font-size: .7rem;
+    .loc-item-name { font-weight: 600; color: var(--gray-800); font-size: .85rem; }
+    .loc-item-addr { font-size: .75rem; color: var(--gray-400); line-height: 1.4; }
+    .loc-item:hover .loc-item-name { color: var(--blue); }
+    .loc-cta {
+      display: block;
+      text-align: center;
+      margin: 16px 20px;
+      padding: 10px;
+      background: rgba(0,61,166,.06);
+      border-radius: var(--radius-sm);
+      font-size: .8rem;
       font-weight: 700;
-      background: rgba(0,61,166,.08);
       color: var(--blue);
-      padding: 2px 7px;
-      border-radius: 20px;
+      text-decoration: none;
+      transition: all var(--transition);
     }
+    .loc-cta:hover { background: var(--blue); color: var(--white); }
 
     /* ── Newsletter ──────────────────────────────────── */
     .newsletter { background: var(--gray-50); }
@@ -828,6 +846,85 @@
       letter-spacing: .04em;
     }
 
+    /* ── Blog Preview ────────────────────────────────── */
+    .btn-link-blue {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: color var(--transition);
+    }
+    .btn-link-blue:hover { color: var(--blue-dark); }
+    .blog-preview-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .blog-preview-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all var(--transition);
+    }
+    .blog-preview-card:hover {
+      border-color: var(--gray-200);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .blog-preview-featured {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+    .blog-preview-featured .blog-preview-title { color: var(--white); }
+    .blog-preview-featured .blog-preview-excerpt { color: rgba(255,255,255,.7); }
+    .blog-preview-featured .blog-preview-meta { color: rgba(255,255,255,.5); border-top-color: rgba(255,255,255,.15); }
+    .blog-preview-featured .blog-read-more { color: var(--yellow); }
+    .blog-preview-featured .blog-preview-badge { background: rgba(255,218,0,.2) !important; color: var(--yellow) !important; }
+    .blog-preview-badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      align-self: flex-start;
+    }
+    .blog-preview-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gray-800);
+      line-height: 1.3;
+      letter-spacing: -.02em;
+    }
+    .blog-preview-excerpt {
+      font-size: .88rem;
+      color: var(--gray-600);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .blog-preview-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .78rem;
+      color: var(--gray-400);
+      padding-top: 14px;
+      border-top: 1px solid var(--gray-100);
+      margin-top: auto;
+    }
+    .blog-read-more {
+      font-weight: 700;
+      color: var(--blue);
+    }
+
     /* ── Responsive ──────────────────────────────────── */
     @media (max-width: 1024px) {
       .hero-visual { display: none; }
@@ -835,6 +932,8 @@
       .cats-grid { grid-template-columns: repeat(3, 1fr); }
       .loc-regions { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: 1fr 1fr; }
+      .blog-preview-grid { grid-template-columns: 1fr 1fr; }
+      .blog-preview-featured { grid-column: 1 / -1; }
     }
     @media (max-width: 768px) {
       .nav-links { display: none; }
@@ -846,6 +945,8 @@
       .footer-grid { grid-template-columns: 1fr; }
       .loc-regions { grid-template-columns: 1fr; }
       .top-bar-links { display: none; }
+      .blog-preview-grid { grid-template-columns: 1fr; }
+      .blog-preview-featured { grid-column: auto; }
     }
   </style>
 </head>
@@ -875,10 +976,11 @@
       </div>
     </a>
     <ul class="nav-links">
-      <li class="active"><a href="#">Shop In-Store</a></li>
+      <li class="active"><a href="index.html">Shop In-Store</a></li>
       <li><a href="#">Flyers</a></li>
-      <li><a href="#">Locations</a></li>
+      <li><a href="locations.html">Locations</a></li>
       <li><a href="#">About</a></li>
+      <li><a href="blog.html">Blog</a></li>
       <li><a href="#">Contact</a></li>
       <li><a class="nav-cta" href="#">Earn Rewards</a></li>
     </ul>
@@ -1153,10 +1255,16 @@
 <!-- ── Locations ──────────────────────────────────────── -->
 <section class="section section-alt" id="locations">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label">Find Us</div>
-      <h2 class="section-title">20 Locations Across BC &amp; Alberta</h2>
-      <p class="section-sub">From the Lower Mainland to Alberta — we're always close by. Visit a store and see thousands of items in person.</p>
+    <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="section-label">Find Us</div>
+        <h2 class="section-title">20 Locations Across BC &amp; Alberta</h2>
+        <p class="section-sub">From the Lower Mainland to Alberta — we're always close by. Visit a store and see thousands of items in person.</p>
+      </div>
+      <a href="locations.html" class="btn btn-primary" style="flex-shrink:0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        View All Stores
+      </a>
     </div>
     <div class="loc-regions">
       <!-- Lower Mainland -->
@@ -1164,57 +1272,108 @@
         <div class="loc-region-head">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <h3>Lower Mainland</h3>
+          <span class="loc-count">6</span>
         </div>
         <div class="loc-list">
-          <div class="loc-item">Burquitlam</div>
-          <div class="loc-item">Maple Ridge</div>
-          <div class="loc-item">Murrayville</div>
-          <div class="loc-item">New Westminster</div>
-          <div class="loc-item">Walnut Grove</div>
-          <div class="loc-item">White Rock</div>
+          <a href="locations.html#burquitlam" class="loc-item"><div><div class="loc-item-name">Burquitlam</div><div class="loc-item-addr">552 Clarke Rd, Coquitlam</div></div></a>
+          <a href="locations.html#maple-ridge" class="loc-item"><div><div class="loc-item-name">Maple Ridge</div><div class="loc-item-addr">22255 Dewdney Trunk Rd</div></div></a>
+          <a href="locations.html#murrayville" class="loc-item"><div><div class="loc-item-name">Murrayville</div><div class="loc-item-addr">22611 Fraser Hwy, Langley</div></div></a>
+          <a href="locations.html#new-westminster" class="loc-item"><div><div class="loc-item-name">New Westminster</div><div class="loc-item-addr">1015 Columbia St</div></div></a>
+          <a href="locations.html#walnut-grove" class="loc-item"><div><div class="loc-item-name">Walnut Grove</div><div class="loc-item-addr">9680 201 St, Langley</div></div></a>
+          <a href="locations.html#white-rock" class="loc-item"><div><div class="loc-item-name">White Rock</div><div class="loc-item-addr">3033 King George Blvd, Surrey</div></div></a>
         </div>
+        <a href="locations.html#lower-mainland" class="loc-cta">View all 6 stores →</a>
       </div>
       <!-- Fraser Valley -->
       <div class="loc-region">
         <div class="loc-region-head">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <h3>Fraser Valley</h3>
+          <span class="loc-count">3</span>
         </div>
         <div class="loc-list">
-          <div class="loc-item">Abbotsford</div>
-          <div class="loc-item">Chilliwack</div>
-          <div class="loc-item">Mission</div>
+          <a href="locations.html#abbotsford" class="loc-item"><div><div class="loc-item-name">Abbotsford</div><div class="loc-item-addr">1777 Clearbrook Rd</div></div></a>
+          <a href="locations.html#chilliwack" class="loc-item"><div><div class="loc-item-name">Chilliwack</div><div class="loc-item-addr">5725 Vedder Rd</div></div></a>
+          <a href="locations.html#mission" class="loc-item"><div><div class="loc-item-name">Mission</div><div class="loc-item-addr">33103 1 Ave</div></div></a>
         </div>
+        <a href="locations.html#fraser-valley" class="loc-cta">View all 3 stores →</a>
       </div>
       <!-- BC Interior -->
       <div class="loc-region">
         <div class="loc-region-head">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <h3>BC Interior</h3>
+          <span class="loc-count">5</span>
         </div>
         <div class="loc-list">
-          <div class="loc-item">Kamloops</div>
-          <div class="loc-item">Kelowna</div>
-          <div class="loc-item">Penticton</div>
-          <div class="loc-item">Vernon</div>
-          <div class="loc-item">West Kelowna</div>
+          <a href="locations.html#kamloops" class="loc-item"><div><div class="loc-item-name">Kamloops</div><div class="loc-item-addr">150 Oriole Rd</div></div></a>
+          <a href="locations.html#kelowna" class="loc-item"><div><div class="loc-item-name">Kelowna</div><div class="loc-item-addr">1837 Spall Rd</div></div></a>
+          <a href="locations.html#penticton" class="loc-item"><div><div class="loc-item-name">Penticton</div><div class="loc-item-addr">1825 Main St</div></div></a>
+          <a href="locations.html#vernon" class="loc-item"><div><div class="loc-item-name">Vernon</div><div class="loc-item-addr">5104 24 St</div></div></a>
+          <a href="locations.html#west-kelowna" class="loc-item"><div><div class="loc-item-name">West Kelowna</div><div class="loc-item-addr">1135 Stevens Rd</div></div></a>
         </div>
+        <a href="locations.html#bc-interior" class="loc-cta">View all 5 stores →</a>
       </div>
       <!-- Alberta -->
       <div class="loc-region">
         <div class="loc-region-head">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <h3>Alberta</h3>
+          <span class="loc-count">6</span>
         </div>
         <div class="loc-list">
-          <div class="loc-item">Edmonton Central</div>
-          <div class="loc-item">Edmonton South</div>
-          <div class="loc-item">Lethbridge</div>
-          <div class="loc-item">Red Deer</div>
-          <div class="loc-item">Sherwood Park</div>
-          <div class="loc-item">St. Albert</div>
+          <a href="locations.html#edmonton-central" class="loc-item"><div><div class="loc-item-name">Edmonton Central</div><div class="loc-item-addr">11311 120 St NW</div></div></a>
+          <a href="locations.html#edmonton-south" class="loc-item"><div><div class="loc-item-name">Edmonton South</div><div class="loc-item-addr">4150 101 St NW</div></div></a>
+          <a href="locations.html#lethbridge" class="loc-item"><div><div class="loc-item-name">Lethbridge</div><div class="loc-item-addr">1616 Mayor Magrath Dr S</div></div></a>
+          <a href="locations.html#red-deer" class="loc-item"><div><div class="loc-item-name">Red Deer</div><div class="loc-item-addr">4900 Molly Banister Dr</div></div></a>
+          <a href="locations.html#sherwood-park" class="loc-item"><div><div class="loc-item-name">Sherwood Park</div><div class="loc-item-addr">2020 Sherwood Dr</div></div></a>
+          <a href="locations.html#st-albert" class="loc-item"><div><div class="loc-item-name">St. Albert</div><div class="loc-item-addr">100 St. Albert Trail</div></div></a>
         </div>
+        <a href="locations.html#alberta" class="loc-cta">View all 6 stores →</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Blog Preview ───────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:48px;">
+      <div>
+        <div class="section-label">Latest News</div>
+        <h2 class="section-title">From the Big Box Blog</h2>
+        <p class="section-sub">Shopping tips, store news, and savings guides from our team.</p>
+      </div>
+      <a href="blog.html" class="btn-link-blue">View All Posts →</a>
+    </div>
+    <div class="blog-preview-grid">
+      <a href="blog.html#post-1" class="blog-preview-card blog-preview-featured">
+        <div class="blog-preview-badge" style="background:rgba(0,61,166,.1);color:var(--blue);">Shopping Tips</div>
+        <h3 class="blog-preview-title">How to Score the Best Deals at Big Box Outlet Store</h3>
+        <p class="blog-preview-excerpt">Whether you're a first-time visitor or a regular shopper, knowing how to navigate our stores can make a huge difference in what you save.</p>
+        <div class="blog-preview-meta">
+          <span>March 3, 2026</span>
+          <span class="blog-read-more">Read more →</span>
+        </div>
+      </a>
+      <a href="blog.html#post-2" class="blog-preview-card">
+        <div class="blog-preview-badge" style="background:rgba(45,138,78,.1);color:#2d8a4e;">Buyer's Guide</div>
+        <h3 class="blog-preview-title">What Is an Open-Box Item? Everything You Need to Know</h3>
+        <p class="blog-preview-excerpt">Open-box products are a fantastic way to get near-new quality at a fraction of the price. Here's how we ensure it's ready for your home.</p>
+        <div class="blog-preview-meta">
+          <span>Feb 24, 2026</span>
+          <span class="blog-read-more">Read more →</span>
+        </div>
+      </a>
+      <a href="blog.html#post-3" class="blog-preview-card">
+        <div class="blog-preview-badge" style="background:rgba(124,58,237,.1);color:#7c3aed;">New Arrivals</div>
+        <h3 class="blog-preview-title">Spring Appliance Refresh: What's New In Store This Season</h3>
+        <p class="blog-preview-excerpt">From energy-efficient refrigerators to smart washers, our appliance section is stocked with top brands at outlet prices this spring.</p>
+        <div class="blog-preview-meta">
+          <span>Feb 17, 2026</span>
+          <span class="blog-read-more">Read more →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -1273,10 +1432,10 @@
         <div class="footer-col-title">Company</div>
         <ul class="footer-links">
           <li><a href="#">About Us</a></li>
-          <li><a href="#">Locations</a></li>
+          <li><a href="locations.html">Locations</a></li>
           <li><a href="#">Careers</a></li>
           <li><a href="#">Contact</a></li>
-          <li><a href="#">News</a></li>
+          <li><a href="blog.html">Blog</a></li>
         </ul>
       </div>
       <div>
